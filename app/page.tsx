@@ -20,7 +20,7 @@ import {
 import type { CVData } from "@/lib/types";
 import { defaultCV, sampleCV } from "@/lib/types";
 import { downloadJson, parseCV, readFile } from "@/lib/io";
-import { renderCvHtml } from "@/lib/templates";
+import { renderCvHtml, TEMPLATES } from "@/lib/templates";
 import { buildDocx } from "@/lib/docx";
 import { Editor } from "@/components/editor";
 import { CvPreview } from "@/components/cv-preview";
@@ -30,11 +30,6 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 const STORE_KEY = "cv-beasiswa-v1";
 const ACCENTS = ["#1f3a8a", "#0f766e", "#b91c1c", "#7c3aed", "#9a3412", "#111827", "#0369a1", "#a16207"];
-const TEMPLATES: { id: CVData["template"]; label: string }[] = [
-  { id: "classic", label: "Classic" },
-  { id: "modern", label: "Modern" },
-  { id: "compact", label: "Compact" },
-];
 
 type View = "edit" | "preview" | "score";
 
@@ -282,17 +277,18 @@ export default function Home() {
 
           <div className={`min-w-0 ${view === "preview" ? "block" : "hidden"} xl:block`}>
             <div className="no-print card mb-3 flex flex-wrap items-center gap-2 p-2.5">
-              <div className="flex w-full rounded-xl border p-0.5 sm:w-auto" style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}>
+              <div className="no-scrollbar flex w-full gap-1 overflow-x-auto rounded-xl border p-0.5 sm:w-auto sm:flex-wrap" style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}>
                 {TEMPLATES.map((t) => (
                   <button
                     key={t.id}
                     type="button"
-                    onClick={() => patch({ template: t.id })}
-                    className="flex-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition sm:flex-none sm:py-1"
+                    onClick={() => patch({ template: t.id as CVData["template"] })}
+                    title={t.desc}
+                    className="shrink-0 rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition sm:py-1"
                     style={data.template === t.id ? { background: "linear-gradient(135deg,#e2b14f,#d9a441)", color: "#1a1206" } : { color: "var(--muted)" }}
                     aria-pressed={data.template === t.id}
                   >
-                    {t.label}
+                    {t.name}
                   </button>
                 ))}
               </div>
@@ -325,6 +321,10 @@ export default function Home() {
                   <Plus size={13} />
                 </button>
               </div>
+
+              <span className="w-full text-[10px] leading-snug" style={{ color: "var(--faint)" }}>
+                <b style={{ color: "var(--muted)" }}>{TEMPLATES.find((t) => t.id === data.template)?.name}</b> — {TEMPLATES.find((t) => t.id === data.template)?.desc}
+              </span>
             </div>
 
             <div ref={previewRef} className="card mini-scroll overflow-x-auto overflow-y-hidden p-3 sm:p-6" style={{ background: "var(--surface-2)" }}>

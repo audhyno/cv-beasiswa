@@ -1,5 +1,7 @@
 import type { CVData, Item, Skill, Lang } from "./types";
 
+export type TemplateId = CVData["template"];
+
 export function downloadJson(d: CVData) {
   const blob = new Blob([JSON.stringify(d, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -84,8 +86,9 @@ export function parseCV(json: string): CVData | null {
     const photo = typeof raw.photo === "string" && raw.photo.length < 4_000_000 ? raw.photo : null;
     const arr = (k: string, fn: (x: unknown) => unknown): unknown[] =>
       Array.isArray(raw[k]) ? (raw[k] as unknown[]).slice(0, 30).map(fn).filter(Boolean) : [];
+    const TEMPLATES = ["classic", "modern", "compact", "elegant", "sidebar", "minimal"];
     return {
-      template: raw.template === "modern" || raw.template === "compact" ? raw.template : "classic",
+      template: (TEMPLATES.includes(String(raw.template)) ? String(raw.template) : "classic") as CVData["template"],
       accent: /^#[0-9a-fA-F]{6}$/.test(String(raw.accent)) ? String(raw.accent) : "#1f3a8a",
       fontScale: Number.isFinite(Number(raw.fontScale)) ? Math.min(1.15, Math.max(0.9, Number(raw.fontScale))) : 1,
       photo,

@@ -23,8 +23,10 @@ export type Lang = {
   score: string;
 };
 
+export type TemplateId = "classic" | "modern" | "compact" | "elegant" | "sidebar" | "minimal";
+
 export type CVData = {
-  template: "classic" | "modern" | "compact";
+  template: TemplateId;
   accent: string;
   fontScale: number;
   photo: string | null;

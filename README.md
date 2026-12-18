@@ -5,7 +5,7 @@ Builder CV khusus aplikasi beasiswa (LPDP, DAAD, Chevening, Erasmus, Beasiswa Un
 ## Fitur
 
 - **Editor tab**: Data Diri, Pendidikan, Pengalaman, Organisasi, Prestasi, Skill & Bahasa
-- **3 template**: Classic (serif formal), Modern (aksen warna), Compact (hemat ruang)
+- **6 template**: Classic (serif formal), Modern (aksen warna), Compact (hemat ruang), Elegant (nama di tengah, garis tipis), Sidebar (kolom samping berwarna), Minimal (tipografi bersih)
 - **8 pilihan warna aksen** + skala font
 - **Skor Kesiapan Beasiswa (0–100)** dengan 15 kriteria seleksi berkas: kontak, ringkasan 35–80 kata, IPK, pencapaian terukur (angka), kata kerja aksi, frasa lemah, dst. Tiap kriteria punya tips perbaikan
 - **Catatan per entri**: judul/deskripsi kosong, belum ada angka dampak, belum mulai dengan kata kerja aksi
