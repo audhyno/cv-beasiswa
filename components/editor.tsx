@@ -333,20 +333,22 @@ function SkillsSection({ data, patch }: { data: CVData; patch: Patch }) {
         )}
         <div className="space-y-2">
           {skills.map((s) => (
-            <div key={s.id} className="flex items-center gap-2 rounded-xl border p-2.5" style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}>
-              <input className="input flex-1" value={s.name} onChange={(e) => updateSkill(s.id, { name: e.target.value })} placeholder="Nama skill" aria-label="Nama skill" />
-              <select className="select !w-[88px]" value={s.category} onChange={(e) => updateSkill(s.id, { category: e.target.value })} aria-label="Kategori skill">
+            <div key={s.id} className="flex flex-wrap items-center gap-2 rounded-xl border p-2.5 sm:flex-nowrap" style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}>
+              <input className="input w-full sm:flex-1" value={s.name} onChange={(e) => updateSkill(s.id, { name: e.target.value })} placeholder="Nama skill" aria-label="Nama skill" />
+              <select className="select !w-[104px] sm:!w-[88px]" value={s.category} onChange={(e) => updateSkill(s.id, { category: e.target.value })} aria-label="Kategori skill">
                 {["Teknis", "Soft", "Bahasa", "Lainnya"].map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>
                 ))}
               </select>
-              <input type="range" min={20} max={100} value={s.level} onChange={(e) => updateSkill(s.id, { level: Number(e.target.value) })} className="w-24 accent-amber-400" aria-label="Level skill" />
-              <span className="w-8 text-right text-xs font-bold tabular-nums">{s.level}</span>
-              <button type="button" className="btn btn-danger !border-0 !bg-transparent !p-1" onClick={() => patch({ skills: skills.filter((x) => x.id !== s.id) })} aria-label="Hapus skill">
-                <Trash2 size={13} />
-              </button>
+              <div className="flex flex-1 items-center gap-2 sm:flex-none">
+                <input type="range" min={20} max={100} value={s.level} onChange={(e) => updateSkill(s.id, { level: Number(e.target.value) })} className="min-w-0 flex-1 accent-amber-400 sm:w-24 sm:flex-none" aria-label="Level skill" />
+                <span className="w-8 text-right text-xs font-bold tabular-nums">{s.level}</span>
+                <button type="button" className="btn btn-danger btn-icon !border-0 !bg-transparent !p-1" onClick={() => patch({ skills: skills.filter((x) => x.id !== s.id) })} aria-label="Hapus skill">
+                  <Trash2 size={14} />
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -370,16 +372,16 @@ function SkillsSection({ data, patch }: { data: CVData; patch: Patch }) {
         <div className="space-y-2">
           {langs.map((l) => (
             <div key={l.id} className="grid grid-cols-12 gap-2 rounded-xl border p-2.5" style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}>
-              <input className="input col-span-4" value={l.name} onChange={(e) => updateLang(l.id, { name: e.target.value })} placeholder="Inggris" aria-label="Bahasa" />
-              <input className="input col-span-4" value={l.level} onChange={(e) => updateLang(l.id, { level: e.target.value })} placeholder="Proficient" aria-label="Level" />
-              <input className="input col-span-3" value={l.score} onChange={(e) => updateLang(l.id, { score: e.target.value })} placeholder="IELTS 7.5" aria-label="Skor" />
+              <input className="input col-span-6 sm:col-span-4" value={l.name} onChange={(e) => updateLang(l.id, { name: e.target.value })} placeholder="Inggris" aria-label="Bahasa" />
+              <input className="input col-span-3 sm:col-span-4" value={l.level} onChange={(e) => updateLang(l.id, { level: e.target.value })} placeholder="Proficient" aria-label="Level" />
+              <input className="input col-span-2 sm:col-span-3" value={l.score} onChange={(e) => updateLang(l.id, { score: e.target.value })} placeholder="IELTS 7.5" aria-label="Skor" />
               <button
                 type="button"
-                className="btn btn-danger col-span-1 !border-0 !bg-transparent !p-1"
+                className="btn btn-danger btn-icon col-span-1 !border-0 !bg-transparent !p-1"
                 onClick={() => patch({ langs: langs.filter((x) => x.id !== l.id) })}
                 aria-label="Hapus bahasa"
               >
-                <Trash2 size={13} />
+                <Trash2 size={14} />
               </button>
             </div>
           ))}

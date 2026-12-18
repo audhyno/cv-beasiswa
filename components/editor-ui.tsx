@@ -62,17 +62,17 @@ export function ItemEditor({
         </span>
         <div className="flex items-center gap-0.5">
           {moveUp && (
-            <button type="button" onClick={moveUp} className="btn !border-0 !bg-transparent !p-1" aria-label="Naikkan posisi">
-              <Minus size={13} className="-rotate-90" />
+            <button type="button" onClick={moveUp} className="btn btn-icon !border-0 !bg-transparent !p-1" aria-label="Naikkan posisi">
+              <Minus size={14} className="-rotate-90" />
             </button>
           )}
           {moveDown && (
-            <button type="button" onClick={moveDown} className="btn !border-0 !bg-transparent !p-1" aria-label="Turunkan posisi">
-              <Plus size={13} className="-rotate-90" />
+            <button type="button" onClick={moveDown} className="btn btn-icon !border-0 !bg-transparent !p-1" aria-label="Turunkan posisi">
+              <Plus size={14} className="-rotate-90" />
             </button>
           )}
-          <button type="button" onClick={onRemove} className="btn !border-0 !bg-transparent !p-1 btn-danger" aria-label="Hapus entri ini">
-            <Trash2 size={13} />
+          <button type="button" onClick={onRemove} className="btn btn-icon btn-danger !border-0 !bg-transparent !p-1" aria-label="Hapus entri ini">
+            <Trash2 size={14} />
           </button>
         </div>
       </div>
@@ -103,7 +103,7 @@ export function TagInput({ tags, onChange }: { tags: string[]; onChange: (t: str
       {tags.map((t) => (
         <span key={t} className="tag">
           {t}
-          <button type="button" onClick={() => onChange(tags.filter((x) => x !== t))} aria-label={`Hapus tag ${t}`} className="ml-0.5 opacity-60 hover:opacity-100">
+          <button type="button" onClick={() => onChange(tags.filter((x) => x !== t))} aria-label={`Hapus tag ${t}`} className="ml-1 opacity-80">
             ×
           </button>
         </span>

@@ -26,7 +26,7 @@ export function useTheme() {
 export function ThemeToggle() {
   const { light, toggle } = useTheme();
   return (
-    <button type="button" onClick={toggle} aria-label={light ? "Mode gelap" : "Mode terang"} className="btn !rounded-full !p-2">
+    <button type="button" onClick={toggle} aria-label={light ? "Mode gelap" : "Mode terang"} className="btn btn-icon !rounded-full !p-2">
       {light ? <Moon size={15} /> : <Sun size={15} />}
     </button>
   );

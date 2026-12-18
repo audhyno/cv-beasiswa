@@ -219,13 +219,62 @@ select:focus-visible,
   font-weight: 700;
 }
 
-.mini-scroll::-webkit-scrollbar {
+.mini-scroll::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
-.mini-scroll::-webkit-scrollbar-thumb {
+.mini-scroll::-webkit-scrollbar-thumb,
+.no-scrollbar::-webkit-scrollbar-thumb {
   background: var(--border-2);
   border-radius: 8px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tablet & mobile: target sentuh nyaman */
+@media (max-width: 1023px) {
+  .btn {
+    min-height: 44px;
+  }
+  .btn-icon {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  [role="tab"] {
+    min-height: 44px;
+  }
+  input[type="range"] {
+    min-height: 36px;
+  }
+}
+
+/* Mobile: cegah iOS auto-zoom */
+@media (max-width: 640px) {
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .field-label {
+    font-size: 11px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .fade-in {

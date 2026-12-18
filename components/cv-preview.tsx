@@ -76,17 +76,11 @@ export function CvPreview({ data, zoom }: { data: CVData; zoom: number }) {
   const langs = d.langs.filter((l) => l.name.trim());
 
   return (
-    <div
-      className="mx-auto origin-top"
-      style={{
-        width: 794,
-        transform: `scale(${zoom})`,
-        height: 1123 * zoom,
-      }}
-    >
+    <div className="mx-auto" style={{ width: 794 * zoom }}>
       <div
-        className="relative min-h-[1123px] w-[794px] overflow-hidden bg-white text-slate-800 shadow-2xl"
+        className="min-h-[1123px] w-[794px] origin-top-left overflow-hidden bg-white text-slate-800 shadow-2xl"
         style={{
+          zoom,
           fontFamily: serif ? "Georgia, 'Times New Roman', serif" : "Inter, 'Segoe UI', Arial, sans-serif",
           fontSize: 10.2 * scale,
           lineHeight: 1.42,
