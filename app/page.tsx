@@ -238,7 +238,7 @@ export default function Home() {
         <input ref={importRef} type="file" accept="application/json" className="hidden" onChange={(e) => onImport(e.target.files?.[0])} />
       </header>
 
-      <main className="mx-auto max-w-[1600px] px-3 pb-24 pt-4 sm:px-6 sm:pb-6 sm:pt-5 xl:pb-6">
+      <main className="mx-auto max-w-[1600px] px-3 pb-6 pt-4 sm:px-6 sm:pt-5">
         {/* Segmented view switch — mobile/tablet only */}
         <div
           className="no-print mb-3 flex rounded-xl border p-1 xl:hidden"
@@ -340,6 +340,13 @@ export default function Home() {
           </aside>
         </div>
       </main>
+
+      <footer className="no-print mx-auto max-w-[1600px] px-3 pb-24 md:pb-8 text-center text-xs sm:px-6" style={{ color: "var(--muted)" }}>
+        Dibuat oleh{" "}
+        <a href="https://audhyno.vercel.app" className="underline underline-offset-2" target="_blank" rel="noopener">
+          Dude Audhyno Danarto
+        </a>
+      </footer>
 
       {/* Bottom action bar — mobile only */}
       <div
